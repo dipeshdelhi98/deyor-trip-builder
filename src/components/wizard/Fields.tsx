@@ -15,10 +15,10 @@ export function ChoiceGroup<T extends string>({
 }) {
   return (
     <fieldset>
-      <legend className="mb-3 text-xs tracking-[0.18em] uppercase text-mute">
+      <legend className="mb-3 w-full text-center text-xs tracking-[0.18em] uppercase text-mute sm:text-left">
         {legend}
       </legend>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {options.map((option) => {
           const selected = option.value === value;
           return (

@@ -138,6 +138,25 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   color: transparent;
 }
 
+.page-shell {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-shell {
+    padding-inline: 2rem;
+  }
+}
+
 .btn-primary {
   position: relative;
   overflow: hidden;
@@ -150,6 +169,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   background: linear-gradient(120deg, #5eead4, #a7f3d0 40%, #c4b5fd);
   box-shadow: 0 10px 40px -12px rgba(94, 234, 212, 0.8);
   transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  text-align: center;
 }
 
 .btn-primary:hover:not(:disabled) {

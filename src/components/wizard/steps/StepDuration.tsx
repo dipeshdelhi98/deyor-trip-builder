@@ -14,10 +14,10 @@ export function StepDuration({
   return (
     <div className="space-y-8">
       <fieldset>
-        <legend className="mb-3 text-xs tracking-[0.18em] uppercase text-mute">
+        <legend className="mb-3 w-full text-center text-xs tracking-[0.18em] uppercase text-mute sm:text-left">
           Trip length
         </legend>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {DURATIONS.map((bucket) => {
             const selected = state.duration === bucket;
             const meta = DURATION_MAP[bucket as DurationBucket];

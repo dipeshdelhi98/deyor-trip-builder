@@ -56,14 +56,16 @@ export default function ItineraryPage() {
 
   if (!itinerary) {
     return (
-      <main className="mx-auto max-w-3xl px-6 py-24">
-        <h1 className="font-display gradient-text text-4xl">No itinerary yet</h1>
-        <p className="mt-3 text-mute">
-          Start the guided flow and we will compose a day-wise plan here.
-        </p>
-        <Link href="/" className="btn-primary mt-8 inline-block">
-          Build my trip
-        </Link>
+      <main className="page-shell py-16 sm:py-24">
+        <div className="mx-auto max-w-2xl text-center">
+          <h1 className="font-display gradient-text text-balance text-3xl sm:text-4xl">No itinerary yet</h1>
+          <p className="mt-3 text-pretty text-mute">
+            Start the guided flow and we will compose a day-wise plan here.
+          </p>
+          <Link href="/" className="btn-primary mt-8 inline-block w-full sm:w-auto">
+            Build my trip
+          </Link>
+        </div>
       </main>
     );
   }
@@ -76,28 +78,30 @@ export default function ItineraryPage() {
 
   return (
     <div className="min-h-screen">
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
-        <Link href="/" className="text-xs tracking-[0.32em] uppercase text-mint">
+      <header className="page-shell flex items-center justify-between gap-3 py-5 sm:py-6">
+        <Link href="/" className="text-[11px] tracking-[0.28em] uppercase text-mint sm:text-xs sm:tracking-[0.32em]">
           Deyor
         </Link>
         <Link
           href="/"
-          className="rounded-full border border-white/12 px-4 py-2 text-[11px] tracking-[0.14em] uppercase text-mute hover:border-mint/40"
+          className="rounded-full border border-white/12 px-3 py-2 text-[10px] tracking-[0.14em] uppercase text-mute hover:border-mint/40 sm:px-4 sm:text-[11px]"
         >
           Edit trip
         </Link>
       </header>
 
-      <main className="mx-auto max-w-5xl px-6 pb-24">
-        <p className="text-xs tracking-[0.2em] uppercase text-mint">Your itinerary</p>
-        <h1 className="font-display gradient-text mt-2 text-4xl sm:text-6xl">
-          {itinerary.destination.name}
-        </h1>
-        <p className="mt-3 text-lg text-mute">
-          Prepared for {itinerary.request.contact.name} · {dates}
-        </p>
+      <main className="page-shell pb-20 sm:pb-24">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-[11px] tracking-[0.2em] uppercase text-mint sm:text-xs">Your itinerary</p>
+          <h1 className="font-display gradient-text mt-2 text-balance text-3xl sm:text-5xl lg:text-6xl">
+            {itinerary.destination.name}
+          </h1>
+          <p className="mt-3 text-pretty text-base text-mute sm:text-lg">
+            Prepared for {itinerary.request.contact.name} · {dates}
+          </p>
+        </div>
 
-        <div className="mt-8 flex flex-wrap gap-3 text-sm">
+        <div className="mt-8 flex flex-wrap justify-center gap-2 sm:gap-3">
           <Badge>{DURATION_MAP[itinerary.request.duration].label}</Badge>
           <Badge>
             {itinerary.request.travelers} travelers · {itinerary.request.rooms} rooms
@@ -107,19 +111,19 @@ export default function ItineraryPage() {
           </Badge>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-4">
+        <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <button
             type="button"
             onClick={downloadPdf}
             disabled={downloading}
-            className="btn-primary"
+            className="btn-primary w-full sm:w-auto"
           >
             {downloading ? "Preparing PDF…" : "Download PDF"}
           </button>
           {error ? <p className="text-sm text-rose">{error}</p> : null}
         </div>
 
-        <section className="mt-16 grid gap-8 lg:grid-cols-[1fr_300px]">
+        <section className="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-[1fr_300px] lg:gap-8">
           <div className="space-y-4">
             {itinerary.days.map((day, index) => (
               <article
@@ -127,8 +131,8 @@ export default function ItineraryPage() {
                 className="glass step-enter rounded-3xl p-6"
                 style={{ animationDelay: `${index * 40}ms` }}
               >
-                <div className="mb-4 flex items-baseline justify-between gap-4">
-                  <h2 className="font-display text-2xl text-mint">Day {day.day}</h2>
+                <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="font-display text-xl text-mint sm:text-2xl">Day {day.day}</h2>
                   <p className="text-sm text-mute">
                     {day.date ? formatLongDate(day.date) : "Date flexible"}
                   </p>
@@ -153,7 +157,7 @@ export default function ItineraryPage() {
             ))}
           </div>
 
-          <aside className="glass h-fit rounded-3xl p-6">
+          <aside className="glass h-fit rounded-3xl p-5 sm:p-6 lg:sticky lg:top-6">
             <p className="text-xs tracking-[0.18em] uppercase text-mute">Estimate</p>
             <CostRow
               label={`${itinerary.cost.nights} nights stay`}

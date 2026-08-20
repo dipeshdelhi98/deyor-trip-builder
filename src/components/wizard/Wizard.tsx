@@ -149,23 +149,29 @@ export function Wizard() {
 
   return (
     <div className="min-h-screen">
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
-        <p className="text-xs tracking-[0.32em] uppercase text-mint">Deyor</p>
-        <p className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] tracking-[0.16em] uppercase text-mute">
+      <header className="page-shell flex items-center justify-between gap-3 py-5 sm:py-6">
+        <p className="text-[11px] tracking-[0.28em] uppercase text-mint sm:text-xs sm:tracking-[0.32em]">
+          Deyor
+        </p>
+        <p className="shrink-0 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] tracking-[0.14em] uppercase text-mute sm:text-[11px] sm:tracking-[0.16em]">
           Step {step} / 5
         </p>
       </header>
 
-      <main className="mx-auto max-w-5xl px-6 pb-28">
-        <p className="text-xs tracking-[0.22em] uppercase text-mute">Build my trip</p>
-        <h1 className="font-display gradient-text mt-3 text-4xl leading-[1.05] font-semibold sm:text-6xl">
-          {TITLES[step - 1]}
-        </h1>
-        <p className="mt-4 max-w-xl text-mute">
-          Five taps. A living itinerary. A PDF you can actually hand someone.
-        </p>
+      <main className="page-shell pb-24 sm:pb-28">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-[11px] tracking-[0.22em] uppercase text-mute sm:text-xs">
+            Build my trip
+          </p>
+          <h1 className="font-display gradient-text mt-3 text-balance text-[1.85rem] leading-[1.12] font-semibold sm:text-5xl lg:text-6xl">
+            {TITLES[step - 1]}
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-pretty text-sm text-mute sm:text-base">
+            Five taps. A living itinerary. A PDF you can actually hand someone.
+          </p>
+        </div>
 
-        <div className="mt-10 mb-10">
+        <div className="mt-8 mb-8 sm:mt-10 sm:mb-10">
           <Progress
             current={step}
             onJump={(next) => {
@@ -210,7 +216,7 @@ export function Wizard() {
               <p className="shake mt-6 text-sm text-rose">{error}</p>
             ) : null}
 
-            <div className="mt-10 flex items-center justify-between gap-4">
+            <div className="mt-8 flex flex-col-reverse gap-3 sm:mt-10 sm:flex-row sm:items-center sm:justify-between">
               <button
                 type="button"
                 onClick={() => {
@@ -218,7 +224,7 @@ export function Wizard() {
                   setStep((current) => Math.max(1, current - 1));
                 }}
                 disabled={step === 1}
-                className="rounded-full border border-white/12 px-5 py-3 text-sm tracking-[0.12em] uppercase text-mute transition hover:border-white/30 disabled:opacity-30"
+                className="w-full rounded-full border border-white/12 px-5 py-3 text-center text-sm tracking-[0.12em] uppercase text-mute transition hover:border-white/30 disabled:opacity-30 sm:w-auto"
               >
                 Back
               </button>
@@ -226,7 +232,7 @@ export function Wizard() {
                 type="button"
                 onClick={goNext}
                 disabled={submitting}
-                className="btn-primary"
+                className="btn-primary w-full sm:w-auto"
               >
                 {step === 5
                   ? submitting

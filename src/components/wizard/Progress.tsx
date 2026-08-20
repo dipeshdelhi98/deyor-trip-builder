@@ -18,7 +18,7 @@ export function Progress({
   onJump: (step: number) => void;
 }) {
   return (
-    <ol className="grid grid-cols-5 gap-2">
+    <ol className="grid grid-cols-5 gap-1.5 sm:gap-3">
       {STEPS.map((step) => {
         const done = current > step.id;
         const active = current === step.id;
@@ -28,7 +28,7 @@ export function Progress({
               type="button"
               onClick={() => onJump(step.id)}
               disabled={step.id > current}
-              className="w-full text-left disabled:cursor-not-allowed"
+              className="w-full text-center disabled:cursor-not-allowed"
             >
               <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
                 <div
@@ -42,11 +42,14 @@ export function Progress({
                 />
               </div>
               <p
-                className={`mt-2 truncate text-[11px] tracking-[0.14em] uppercase ${
+                className={`mt-2 text-[10px] tracking-[0.08em] uppercase sm:text-[11px] sm:tracking-[0.14em] ${
                   active ? "text-ink" : done ? "text-mint" : "text-mute"
                 }`}
               >
-                {String(step.id).padStart(2, "0")} {step.label}
+                <span className="sm:hidden">{String(step.id).padStart(2, "0")}</span>
+                <span className="hidden sm:inline">
+                  {String(step.id).padStart(2, "0")} {step.label}
+                </span>
               </p>
             </button>
           </li>

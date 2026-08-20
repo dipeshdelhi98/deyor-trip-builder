@@ -19,7 +19,7 @@ export function StepReview({
 
   return (
     <div className="space-y-8">
-      <dl className="grid gap-4 sm:grid-cols-2">
+      <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
         <Summary label="Destination" value={destinationName} />
         <Summary
           label="Shape"
@@ -46,7 +46,7 @@ export function StepReview({
         />
       </dl>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="mb-2 block text-xs tracking-[0.18em] uppercase text-mute">
             Your name

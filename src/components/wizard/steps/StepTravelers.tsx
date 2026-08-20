@@ -16,7 +16,7 @@ export function StepTravelers({
 
   return (
     <div className="space-y-6">
-      <p className="max-w-xl text-mute">
+      <p className="mx-auto max-w-xl text-center text-pretty text-mute sm:mx-0 sm:text-left">
         We use this only to size rooms and the cost sketch — not to lock a hotel.
       </p>
       <Counter

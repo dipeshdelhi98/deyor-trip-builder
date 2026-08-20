@@ -24,10 +24,10 @@ export function StepBasics({
   return (
     <div className="space-y-10">
       <div>
-        <p className="mb-3 text-xs tracking-[0.18em] uppercase text-mute">
+        <p className="mb-3 text-center text-xs tracking-[0.18em] uppercase text-mute sm:text-left">
           Destination
         </p>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {destinations.map((destination) => {
             const selected = state.destinationId === destination.id;
             return (
@@ -42,7 +42,7 @@ export function StepBasics({
                 <p className="text-[11px] tracking-[0.16em] uppercase text-mint">
                   {destination.region}
                 </p>
-                <h3 className="font-display mt-2 text-2xl leading-tight">
+                <h3 className="font-display mt-2 text-xl leading-tight text-pretty sm:text-2xl">
                   {destination.name}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-mute">

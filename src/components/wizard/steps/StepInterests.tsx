@@ -38,11 +38,11 @@ export function StepInterests({
 
   return (
     <div>
-      <p className="mb-6 max-w-xl text-mute">
+      <p className="mx-auto mb-6 max-w-xl text-center text-pretty text-mute sm:mx-0 sm:text-left">
         Pick as many as you like. We schedule matching experiences first, then
         fill gaps so the week does not loop the same two stops.
       </p>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {INTERESTS.map((interest) => {
           const selected = state.interests.includes(interest);
           const copy = COPY[interest];
