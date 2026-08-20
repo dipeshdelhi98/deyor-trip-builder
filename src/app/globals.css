@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #f3eee4;
+  --color-ink: #1c1915;
+  --color-forest: #1f3a2e;
+  --color-clay: #c45c26;
+  --color-dust: #6b5344;
+  --color-sand: #efe6d6;
+  --color-line: #d7cbb8;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+::selection {
+  background: #e8c4a8;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+}
