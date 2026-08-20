@@ -24,7 +24,7 @@ export function StepBasics({
   return (
     <div className="space-y-10">
       <div>
-        <p className="mb-3 text-xs tracking-[0.18em] uppercase text-dust">
+        <p className="mb-3 text-xs tracking-[0.18em] uppercase text-mute">
           Destination
         </p>
         <div className="grid gap-4 md:grid-cols-3">
@@ -35,30 +35,20 @@ export function StepBasics({
                 key={destination.id}
                 type="button"
                 onClick={() => onChange({ destinationId: destination.id })}
-                className={`min-h-[180px] rounded-sm border p-5 text-left transition ${
-                  selected
-                    ? "border-forest bg-forest text-paper"
-                    : "border-line bg-sand hover:border-dust"
+                className={`glass glass-hover min-h-[200px] rounded-3xl p-5 text-left ${
+                  selected ? "selected-glow" : ""
                 }`}
               >
-                <p
-                  className={`text-[11px] tracking-[0.16em] uppercase ${
-                    selected ? "text-paper/70" : "text-dust"
-                  }`}
-                >
+                <p className="text-[11px] tracking-[0.16em] uppercase text-mint">
                   {destination.region}
                 </p>
                 <h3 className="font-display mt-2 text-2xl leading-tight">
                   {destination.name}
                 </h3>
-                <p
-                  className={`mt-3 text-sm leading-relaxed ${
-                    selected ? "text-paper/80" : "text-dust"
-                  }`}
-                >
+                <p className="mt-3 text-sm leading-relaxed text-mute">
                   {destination.tagline}
                 </p>
-                <p className="mt-6 text-sm">
+                <p className="mt-6 text-sm text-amber">
                   from ₹{destination.pricePerNight.toLocaleString("en-IN")} / night
                 </p>
               </button>

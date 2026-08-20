@@ -48,18 +48,18 @@ export function StepReview({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-2 block text-xs tracking-[0.18em] uppercase text-dust">
+          <span className="mb-2 block text-xs tracking-[0.18em] uppercase text-mute">
             Your name
           </span>
           <input
             value={state.contactName}
             onChange={(event) => onChange({ contactName: event.target.value })}
             placeholder="As it should appear on the itinerary"
-            className="w-full border border-line bg-paper px-4 py-3 outline-none focus:border-forest"
+            className="glass w-full rounded-2xl px-4 py-3 outline-none focus:border-mint"
           />
         </label>
         <label className="block">
-          <span className="mb-2 block text-xs tracking-[0.18em] uppercase text-dust">
+          <span className="mb-2 block text-xs tracking-[0.18em] uppercase text-mute">
             Phone
           </span>
           <input
@@ -67,20 +67,20 @@ export function StepReview({
             onChange={(event) => onChange({ contactPhone: event.target.value })}
             placeholder="10-digit mobile"
             inputMode="tel"
-            className="w-full border border-line bg-paper px-4 py-3 outline-none focus:border-forest"
+            className="glass w-full rounded-2xl px-4 py-3 outline-none focus:border-mint"
           />
         </label>
       </div>
 
-      {error ? <p className="text-sm text-clay">{error}</p> : null}
+      {error ? <p className="text-sm text-rose">{error}</p> : null}
     </div>
   );
 }
 
 function Summary({ label, value }: { label: string; value: string }) {
   return (
-    <div className="border border-line bg-sand px-4 py-3">
-      <dt className="text-[11px] tracking-[0.16em] uppercase text-dust">{label}</dt>
+    <div className="glass rounded-2xl px-4 py-4">
+      <dt className="text-[11px] tracking-[0.16em] uppercase text-mute">{label}</dt>
       <dd className="mt-1 capitalize">{value}</dd>
     </div>
   );

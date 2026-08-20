@@ -38,7 +38,7 @@ export function StepInterests({
 
   return (
     <div>
-      <p className="mb-6 max-w-xl text-dust">
+      <p className="mb-6 max-w-xl text-mute">
         Pick as many as you like. We schedule matching experiences first, then
         fill gaps so the week does not loop the same two stops.
       </p>
@@ -51,20 +51,12 @@ export function StepInterests({
               key={interest}
               type="button"
               onClick={() => toggle(interest)}
-              className={`rounded-sm border px-5 py-6 text-left transition ${
-                selected
-                  ? "border-forest bg-forest text-paper"
-                  : "border-line bg-sand hover:border-dust"
+              className={`glass glass-hover rounded-3xl px-5 py-7 text-left ${
+                selected ? "selected-glow" : ""
               }`}
             >
               <span className="font-display text-2xl">{copy.title}</span>
-              <span
-                className={`mt-2 block text-sm ${
-                  selected ? "text-paper/75" : "text-dust"
-                }`}
-              >
-                {copy.hint}
-              </span>
+              <span className="mt-2 block text-sm text-mute">{copy.hint}</span>
             </button>
           );
         })}

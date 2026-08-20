@@ -15,7 +15,7 @@ export function ChoiceGroup<T extends string>({
 }) {
   return (
     <fieldset>
-      <legend className="mb-3 text-xs tracking-[0.18em] uppercase text-dust">
+      <legend className="mb-3 text-xs tracking-[0.18em] uppercase text-mute">
         {legend}
       </legend>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -26,21 +26,13 @@ export function ChoiceGroup<T extends string>({
               key={option.value}
               type="button"
               onClick={() => onChange(option.value)}
-              className={`rounded-sm border px-4 py-3 text-left transition ${
-                selected
-                  ? "border-forest bg-forest text-paper"
-                  : "border-line bg-paper hover:border-dust"
+              className={`glass glass-hover rounded-2xl px-4 py-4 text-left ${
+                selected ? "selected-glow" : ""
               }`}
             >
               <span className="block font-medium">{option.label}</span>
               {option.hint ? (
-                <span
-                  className={`mt-1 block text-sm ${
-                    selected ? "text-paper/75" : "text-dust"
-                  }`}
-                >
-                  {option.hint}
-                </span>
+                <span className="mt-1 block text-sm text-mute">{option.hint}</span>
               ) : null}
             </button>
           );
@@ -64,25 +56,27 @@ export function Counter({
   onChange: (value: number) => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 border border-line bg-sand px-4 py-3">
-      <span className="text-sm">{label}</span>
+    <div className="glass flex items-center justify-between gap-4 rounded-2xl px-5 py-4">
+      <span>{label}</span>
       <div className="flex items-center gap-3">
         <button
           type="button"
           aria-label={`Decrease ${label}`}
           disabled={value <= min}
           onClick={() => onChange(Math.max(min, value - 1))}
-          className="grid h-8 w-8 place-items-center border border-line bg-paper disabled:opacity-30"
+          className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5 text-lg transition hover:border-mint/50 disabled:opacity-30"
         >
           −
         </button>
-        <span className="w-6 text-center font-medium tabular-nums">{value}</span>
+        <span className="w-8 text-center font-display text-xl tabular-nums">
+          {value}
+        </span>
         <button
           type="button"
           aria-label={`Increase ${label}`}
           disabled={value >= max}
           onClick={() => onChange(Math.min(max, value + 1))}
-          className="grid h-8 w-8 place-items-center border border-line bg-paper disabled:opacity-30"
+          className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5 text-lg transition hover:border-mint/50 disabled:opacity-30"
         >
           +
         </button>

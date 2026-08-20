@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
+import { Outfit, Syne } from "next/font/google";
+import { Atmosphere } from "@/components/Atmosphere";
 import "./globals.css";
 
-const dmSans = DM_Sans({
+const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-outfit",
 });
 
-const fraunces = Fraunces({
+const syne = Syne({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-syne",
 });
 
 export const metadata: Metadata = {
@@ -25,8 +26,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${dmSans.variable} ${fraunces.variable} antialiased`}>
-        {children}
+      <body className={`${outfit.variable} ${syne.variable} relative antialiased`}>
+        <Atmosphere />
+        <div className="relative z-10">{children}</div>
       </body>
     </html>
   );

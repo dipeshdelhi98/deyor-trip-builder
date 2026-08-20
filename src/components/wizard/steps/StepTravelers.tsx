@@ -16,7 +16,7 @@ export function StepTravelers({
 
   return (
     <div className="space-y-6">
-      <p className="max-w-xl text-dust">
+      <p className="max-w-xl text-mute">
         We use this only to size rooms and the cost sketch — not to lock a hotel.
       </p>
       <Counter
@@ -40,7 +40,7 @@ export function StepTravelers({
         max={6}
         onChange={(adultsPerRoom) => onChange({ adultsPerRoom })}
       />
-      <p className={`text-sm ${fits ? "text-forest" : "text-clay"}`}>
+      <p className={`text-sm ${fits ? "text-mint" : "text-rose"}`}>
         {fits
           ? `Capacity ${capacity} — enough for ${state.travelers} traveler${
               state.travelers === 1 ? "" : "s"

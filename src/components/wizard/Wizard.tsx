@@ -148,60 +148,67 @@ export function Wizard() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden">
-      <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sand" />
-      <div className="pointer-events-none absolute bottom-0 left-0 h-48 w-48 bg-forest/10" />
-
+    <div className="min-h-screen">
       <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
-        <p className="text-xs tracking-[0.28em] uppercase text-dust">Deyor</p>
-        <p className="text-xs tracking-[0.14em] uppercase text-dust">
-          Build my trip
+        <p className="text-xs tracking-[0.32em] uppercase text-mint">Deyor</p>
+        <p className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] tracking-[0.16em] uppercase text-mute">
+          Step {step} / 5
         </p>
       </header>
 
-      <main className="mx-auto max-w-5xl px-6 pb-24">
-        <p className="font-display text-4xl leading-tight text-forest sm:text-5xl">
+      <main className="mx-auto max-w-5xl px-6 pb-28">
+        <p className="text-xs tracking-[0.22em] uppercase text-mute">Build my trip</p>
+        <h1 className="font-display gradient-text mt-3 text-4xl leading-[1.05] font-semibold sm:text-6xl">
           {TITLES[step - 1]}
-        </p>
-        <p className="mt-3 max-w-xl text-dust">
-          Five considered questions. A day-wise plan you can actually take with
-          you.
+        </h1>
+        <p className="mt-4 max-w-xl text-mute">
+          Five taps. A living itinerary. A PDF you can actually hand someone.
         </p>
 
-        <div className="mt-10 mb-12">
-          <Progress current={step} />
+        <div className="mt-10 mb-10">
+          <Progress
+            current={step}
+            onJump={(next) => {
+              setError(null);
+              setStep(next);
+            }}
+          />
         </div>
 
         {!ready ? (
-          <p className="text-dust">Loading your draft…</p>
+          <p className="text-mute">Loading your draft…</p>
         ) : (
           <>
-            {step === 1 ? (
-              <StepBasics
-                state={state}
-                destinations={destinations}
-                onChange={patch}
-              />
-            ) : null}
-            {step === 2 ? (
-              <StepTravelers state={state} onChange={patch} />
-            ) : null}
-            {step === 3 ? (
-              <StepInterests state={state} onChange={patch} />
-            ) : null}
-            {step === 4 ? (
-              <StepDuration state={state} onChange={patch} />
-            ) : null}
-            {step === 5 ? (
-              <StepReview
-                state={state}
-                destinationName={destinationName}
-                error={null}
-                onChange={patch}
-              />
-            ) : null}
+            <div key={step} className="step-enter">
+              {step === 1 ? (
+                <StepBasics
+                  state={state}
+                  destinations={destinations}
+                  onChange={patch}
+                />
+              ) : null}
+              {step === 2 ? (
+                <StepTravelers state={state} onChange={patch} />
+              ) : null}
+              {step === 3 ? (
+                <StepInterests state={state} onChange={patch} />
+              ) : null}
+              {step === 4 ? (
+                <StepDuration state={state} onChange={patch} />
+              ) : null}
+              {step === 5 ? (
+                <StepReview
+                  state={state}
+                  destinationName={destinationName}
+                  error={null}
+                  onChange={patch}
+                />
+              ) : null}
+            </div>
 
-            {error ? <p className="mt-6 text-sm text-clay">{error}</p> : null}
+            {error ? (
+              <p className="shake mt-6 text-sm text-rose">{error}</p>
+            ) : null}
 
             <div className="mt-10 flex items-center justify-between gap-4">
               <button
@@ -211,7 +218,7 @@ export function Wizard() {
                   setStep((current) => Math.max(1, current - 1));
                 }}
                 disabled={step === 1}
-                className="text-sm tracking-[0.12em] uppercase text-dust disabled:opacity-30"
+                className="rounded-full border border-white/12 px-5 py-3 text-sm tracking-[0.12em] uppercase text-mute transition hover:border-white/30 disabled:opacity-30"
               >
                 Back
               </button>
@@ -219,7 +226,7 @@ export function Wizard() {
                 type="button"
                 onClick={goNext}
                 disabled={submitting}
-                className="bg-forest px-6 py-3 text-sm tracking-[0.16em] uppercase text-paper disabled:opacity-60"
+                className="btn-primary"
               >
                 {step === 5
                   ? submitting
